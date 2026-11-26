@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Atendimento Suínos Pro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: uma coluna central, cabeçalho curto, botão principal e lista de dúvidas.
+   Paleta: fundo claro neutro e um só verde de destaque (campo). */
+:root {
+  --bg: #f5f4ef;
+  --card: #ffffff;
+  --fg: #1c2420;
+  --muted: #5a6660;
+  --accent: #1d6a4c;
+  --accent-fg: #ffffff;
+  --line: #dcdcd2;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121714;
+    --card: #1a211d;
+    --fg: #e8ece9;
+    --muted: #9fb0a6;
+    --accent: #5fbf93;
+    --accent-fg: #0c1410;
+    --line: #2b3530;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121714;
+  --card: #1a211d;
+  --fg: #e8ece9;
+  --muted: #9fb0a6;
+  --accent: #5fbf93;
+  --accent-fg: #0c1410;
+  --line: #2b3530;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-block: 40px 56px;
+}
+h1 {
+  font-size: clamp(1.7rem, 4.5vw, 2.2rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 28px;
+  font-size: 1.02rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.fact {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.fact dt {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.fact dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.secundario {
+  background: transparent;
+  color: var(--accent);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.numero {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 32px;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 1.15rem;
+  margin: 32px 0 12px;
+}
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0;
+  margin: 0 0 10px;
+}
+summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 600;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+details p {
+  margin: 0;
+  padding: 0 16px 14px;
+  color: var(--muted);
+}
+.nota {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fact, details { transition: border-color 0.2s; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Atendimento Suínos Pro</h1>
+  <p class="lead">Dúvidas, acesso e licença. Escreva pelo WhatsApp ou ligue no horário de atendimento.</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>Horário</dt><dd>08:00 às 17:00</dd></div>
+    <div class="fact"><dt>Resposta</dt><dd>Em até 30 minutos</dd></div>
+    <div class="fact"><dt>Canais</dt><dd>WhatsApp e telefone</dd></div>
+  </dl>
+
+  <div class="actions">
+    <a class="btn" id="btn-wa" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <button class="btn secundario" id="btn-copiar" type="button">Copiar número</button>
+  </div>
+  <p class="numero" id="numero">Número: <span id="numero-texto">55 XX XXXXX-XXXX</span></p>
+
+  <h2>Dúvidas frequentes</h2>
+  <details>
+    <summary>Como peço a licença de um computador novo?</summary>
+    <p>Envie o código da máquina que aparece na tela do programa. A licença é gerada para aquele computador e não funciona em outro.</p>
+  </details>
+  <details>
+    <summary>O programa não abre. O que faço?</summary>
+    <p>Anote a mensagem que aparece na tela e envie pelo WhatsApp. Com ela, conseguimos saber se é licença, atualização ou o computador.</p>
+  </details>
+  <details>
+    <summary>Como atualizo para a versão mais nova?</summary>
+    <p>Baixe o atualizador pelo link da página de download e execute. Seus dados e sua licença são mantidos.</p>
+  </details>
+  <details>
+    <summary>Escrevi fora do horário. Quando respondem?</summary>
+    <p>Na próxima abertura do atendimento, a partir das 08:00, em ordem de chegada.</p>
+  </details>
+
+  <p class="nota">Esta página é só de contato. Não envie senhas nem dados de cliente pelo WhatsApp.</p>
+</main>
+
+<script>
+  // Número do WhatsApp com DDI e DDD, só dígitos. Trocar pelo número real antes de publicar.
+  const WHATSAPP = "5517992134210";
+  const TEXTO_NUMERO = "+55 17 99213-4210";
+  const mensagem = encodeURIComponent("Olá, preciso de atendimento do Suínos Pro.");
+  const btn = document.getElementById("btn-wa");
+  btn.href = "https://wa.me/" + WHATSAPP + "?text=" + mensagem;
+  document.getElementById("numero-texto").textContent = TEXTO_NUMERO;
+
+  document.getElementById("btn-copiar").addEventListener("click", async (e) => {
+    const alvo = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(TEXTO_NUMERO);
+      alvo.textContent = "Número copiado";
+    } catch (err) {
+      alvo.textContent = "Selecione o número acima";
+    }
+    setTimeout(() => { alvo.textContent = "Copiar número"; }, 2000);
+  });
+</script>
+</body>
+</html>
